@@ -1,0 +1,83 @@
+[language-server.gopls]
+command = "gopls"
+config = { "gofumpt" = true, "local" = "goimports", "semanticTokens" = true, "staticcheck" = true, "verboseOutput" = true, "analyses" = { "fieldalignment" = true, "nilness" = true, unusedparams = true, unusedwrite = true, useany = true }, usePlaceholders = true, completeUnimported = true, hints = { "assignVariableType" = true, "compositeLiteralFields" = true, "compositeLiteralTypes" = true, "constantValues" = true, "functionTypeParameters" = true, "parameterNames" = true, "rangeVariableTypes" = true } }
+
+[language-server.emmet-ls]
+args = ["--stdio"]
+command = "emmet-ls"
+
+[language-server.svelte]
+args = ["--stdio"]
+command = "svelteserver"
+
+[language-server.svelte.config]
+diagnostics = true
+
+[language-server.tailwindcss-language-server]
+args = ["--stdio"]
+command = "tailwindcss-language-server"
+
+[language-server.htmx]
+command = "htmx"
+
+[language-server.tailwindcss-ls]
+config = { userLanguages = { templ = "html", "*.templ" = "html" } }
+
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
+config.hostInfo = "helix"
+
+[language-server.typescript-language-server.config.typescript.inlayHints]
+includeInlayEnumMemberValueHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayVariableTypeHints = true
+
+[language-server.typescript-language-server.config.javascript.inlayHints]
+includeInlayEnumMemberValueHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayVariableTypeHints = true
+
+[[language]]
+name = "typescript"
+auto-format = true
+
+[[language]]
+name = "go"
+roots = ["go.work", "go.mod"]
+auto-format = true
+comment-token = "//"
+language-servers = ["gopls"]
+
+[[language]]
+name = "templ"
+auto-format = true
+language-servers = ["templ", "vscode-html-language-server", "emmet-ls", "tailwindcss-ls"]
+
+[[language]]
+name = "svelte"
+file-types = ["svelte"]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "svelte", "--plugin", "prettier-plugin-svelte", "--stdin-filepath", "{file}"] }
+language-servers = ["svelte", "emmet-ls", "tailwindcss-ls", "vscode-html-language-server"]
+
+[[language]]
+name = "typescript"
+scope = "source.ts"
+injection-regex = "(ts|typescript)"
+language-id = "typescript"
+file-types = ["ts", "mts", "cts"]
+shebangs = ["deno", "bun", "ts-node"]
+roots = ["package.json", "tsconfig.json"]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }

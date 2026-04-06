@@ -1,0 +1,5 @@
+.DS_Store
+*.bak
+*.bak-*
+home/.config/helix/config.local.toml
+home/.config/dotfiles/**/local.*

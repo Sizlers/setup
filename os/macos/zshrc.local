@@ -1,0 +1,10 @@
+# macOS-specific overrides live here.
+
+alias dev="ssh dev"
+
+devweb() {
+  local port="${1:-4321}"
+  ssh -fN -L "${port}:localhost:${port}" dev || return 1
+  sleep 1
+  open "http://localhost:${port}"
+}

@@ -1,0 +1,6 @@
+if [[ -z "$TMUX" && $- == *i* ]]; then
+  tmux attach || tmux new
+fi
+
+alias dev='ssh dev'
+alias devweb='ssh dev-web'
